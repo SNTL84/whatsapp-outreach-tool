@@ -1,397 +1,812 @@
-<!-- WhatsApp Outreach Tool · Built by Milan · SNTL84 · desidevloper.com -->
-<!-- Credits: Milan · SNTL 84 | AI Workflow Professional | Surat, India -->
-<!-- Website: https://desidevloper.com | WA: https://wa.me/919727413309 -->
-<!-- LinkedIn: https://www.linkedin.com/in/sntl2784 | GitHub: https://github.com/SNTL84 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="WhatsApp Outreach Tool by SNTL84 - Zero install, browser-only tool for fast outreach. Generate WA links, save VCF contacts, build contact lists. Built for founders who move fast." />
-  <meta name="author" content="Milan · SNTL84 · desidevloper.com" />
-  <meta name="keywords" content="whatsapp outreach, wa.me link generator, vcf contact export, sales tool, recruitment tool, SNTL84" />
-  <meta property="og:title" content="WhatsApp Outreach Tool · SNTL84" />
-  <meta property="og:description" content="Automate What's Costing You Money. Zero install outreach tool by Milan · SNTL84." />
-  <meta property="og:url" content="https://sntl84.github.io/whatsapp-outreach-tool/sntl84-whatsapp-tool.html" />
-  <title>WhatsApp Outreach Tool · SNTL84</title>
-  <style>
-    :root {
-      --bg: #0a0a0a;
-      --surface: #111;
-      --border: #1e1e1e;
-      --accent: #25D366;
-      --accent2: #128C7E;
-      --text: #e8e8e8;
-      --muted: #555;
-      --warn: #FF6B35;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Courier New', monospace;
-      min-height: 100vh;
-      padding: 1rem;
-    }
-    header {
-      text-align: center;
-      padding: 1.5rem 0 1rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 1.5rem;
-    }
-    .brand-tag {
-      font-size: 0.65rem;
-      color: var(--accent);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      margin-bottom: 0.4rem;
-    }
-    h1 {
-      font-size: clamp(1.4rem, 5vw, 2.2rem);
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
-    h1 span { color: var(--accent); }
-    .tagline {
-      font-size: 0.7rem;
-      color: var(--muted);
-      margin-top: 0.4rem;
-      letter-spacing: 0.12em;
-    }
-    .container {
-      max-width: 520px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 1rem;
-    }
-    .card-label {
-      font-size: 0.6rem;
-      color: var(--accent);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 0.6rem;
-    }
-    .preview-box {
-      background: #0f1f14;
-      border: 1px solid #1a3a22;
-      border-radius: 6px;
-      padding: 0.8rem 1rem;
-      font-size: 0.82rem;
-      color: #a8d8b0;
-      min-height: 56px;
-      line-height: 1.5;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-    .preview-footer {
-      font-size: 0.58rem;
-      color: var(--muted);
-      margin-top: 0.4rem;
-      text-align: right;
-    }
-    textarea {
-      width: 100%;
-      background: #0d0d0d;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.82rem;
-      padding: 0.6rem;
-      resize: vertical;
-      min-height: 80px;
-      outline: none;
-    }
-    textarea:focus { border-color: var(--accent); }
-    .row {
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-    }
-    select, input[type="text"], input[type="tel"] {
-      background: #0d0d0d;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.82rem;
-      padding: 0.55rem 0.7rem;
-      outline: none;
-    }
-    select:focus, input:focus { border-color: var(--accent); }
-    select { min-width: 90px; }
-    input[type="tel"] { flex: 1; }
-    .btn {
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-      font-family: 'Courier New', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      padding: 0.55rem 1rem;
-      text-transform: uppercase;
-      transition: opacity 0.15s;
-      white-space: nowrap;
-    }
-    .btn:hover { opacity: 0.82; }
-    .btn-primary { background: var(--accent); color: #000; }
-    .btn-secondary { background: #1a1a1a; color: var(--text); border: 1px solid var(--border); }
-    .btn-warn { background: var(--warn); color: #fff; }
-    .btn-muted { background: #1a1a1a; color: var(--muted); border: 1px solid #1e1e1e; font-size: 0.65rem; }
-    .actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.5rem;
-    }
-    .actions .btn-primary { grid-column: 1 / -1; padding: 0.75rem; font-size: 0.8rem; }
-    #contactList {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      max-height: 200px;
-      overflow-y: auto;
-    }
-    .contact-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #0d0d0d;
-      border: 1px solid #1a1a1a;
-      border-radius: 4px;
-      padding: 0.4rem 0.7rem;
-      font-size: 0.75rem;
-    }
-    .contact-item .num { color: var(--accent); }
-    .contact-item .del { color: var(--muted); cursor: pointer; font-size: 0.9rem; }
-    .contact-item .del:hover { color: var(--warn); }
-    .list-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.5rem;
-    }
-    footer {
-      text-align: center;
-      padding: 1.5rem 0 1rem;
-      border-top: 1px solid var(--border);
-      margin-top: 1rem;
-    }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.6rem 1.2rem;
-      font-size: 0.65rem;
-      color: var(--muted);
-      margin-bottom: 0.5rem;
-    }
-    .footer-links a { color: var(--accent); text-decoration: none; }
-    .footer-links a:hover { text-decoration: underline; }
-    .copyright { font-size: 0.58rem; color: #333; }
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: #0d0d0d; }
-    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SNTL84 · WhatsApp Outreach Tool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --acid: #AAFF00;
+    --acid-dim: #7ABF00;
+    --bg: #0A0A0A;
+    --surface: #111111;
+    --surface2: #181818;
+    --border: #252525;
+    --border-hi: #333333;
+    --text: #E8E8E0;
+    --muted: #666660;
+    --danger: #FF4444;
+    --warn: #FFB800;
+  }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 1rem 4rem;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    width: 100%;
+    max-width: 720px;
+    padding: 2.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .brand-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--acid);
+    background: rgba(170,255,0,0.08);
+    border: 1px solid rgba(170,255,0,0.25);
+    border-radius: 3px;
+    padding: 4px 10px;
+    margin-bottom: 1.25rem;
+    display: inline-block;
+  }
+
+  .header h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+
+  .header h1 span { color: var(--acid); }
+
+  .header p.tagline {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 2rem;
+  }
+
+  /* ── CARD ── */
+  .card {
+    width: 100%;
+    max-width: 720px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem 1.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .card-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── INTRO PREVIEW ── */
+  .intro-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.8;
+    white-space: pre-wrap;
+    word-break: break-word;
+    position: relative;
+  }
+
+  .intro-box .wa-bubble {
+    background: #1a3a1a;
+    border: 1px solid #2a5a2a;
+    border-radius: 8px 8px 8px 0;
+    padding: 0.75rem 1rem;
+    display: inline-block;
+    max-width: 90%;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #C8F0A8;
+  }
+
+  .wa-meta {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 0.4rem;
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* ── INPUT AREA ── */
+  .input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1rem;
+    align-items: stretch;
+  }
+
+  .country-select {
+    background: var(--surface2);
+    border: 1px solid var(--border-hi);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    padding: 0 12px;
+    appearance: none;
+    cursor: pointer;
+    min-width: 120px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .country-select:focus { border-color: var(--acid); }
+
+  .phone-input {
+    flex: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border-hi);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    font-size: 15px;
+    padding: 0 1rem;
+    outline: none;
+    height: 48px;
+    transition: border-color 0.15s;
+    letter-spacing: 0.06em;
+  }
+
+  .phone-input::placeholder { color: var(--muted); }
+  .phone-input:focus { border-color: var(--acid); box-shadow: 0 0 0 2px rgba(170,255,0,0.08); }
+
+  .name-input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border-hi);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    padding: 0 1rem;
+    outline: none;
+    height: 44px;
+    margin-bottom: 1rem;
+    transition: border-color 0.15s;
+  }
+
+  .name-input::placeholder { color: var(--muted); font-family: 'Space Mono', monospace; font-size: 12px; }
+  .name-input:focus { border-color: var(--acid); }
+
+  .btn-primary {
+    background: var(--acid);
+    color: #0A0A0A;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 8px;
+    padding: 0 1.5rem;
+    height: 48px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    white-space: nowrap;
+  }
+
+  .btn-primary:hover { background: #BFFF33; }
+  .btn-primary:active { transform: scale(0.97); }
+
+  /* ── RESULT PANEL ── */
+  #result-panel {
+    display: none;
+    margin-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+  }
+
+  .result-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.25rem;
+  }
+
+  .result-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--acid);
+    margin-bottom: 1.25rem;
+  }
+
+  .action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+    text-transform: uppercase;
+  }
+
+  .action-btn.wa {
+    background: #25D366;
+    color: #fff;
+  }
+  .action-btn.wa:hover { background: #1EBD58; }
+
+  .action-btn.vcf {
+    background: transparent;
+    color: var(--acid);
+    border: 1px solid rgba(170,255,0,0.35);
+  }
+  .action-btn.vcf:hover { background: rgba(170,255,0,0.07); }
+
+  .action-btn.copy {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border-hi);
+  }
+  .action-btn.copy:hover { background: var(--surface2); }
+
+  .action-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  /* ── SAVED LIST ── */
+  .contacts-list {
+    width: 100%;
+    max-width: 720px;
+  }
+
+  .list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  .list-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .btn-clear {
+    background: transparent;
+    border: none;
+    color: var(--danger);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.15s;
+  }
+  .btn-clear:hover { opacity: 1; }
+
+  #contacts-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .contact-row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: border-color 0.15s;
+  }
+
+  .contact-row:hover { border-color: var(--border-hi); }
+
+  .contact-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(170,255,0,0.1);
+    border: 1px solid rgba(170,255,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--acid);
+    flex-shrink: 0;
+    letter-spacing: 0.04em;
+  }
+
+  .contact-info { flex: 1; min-width: 0; }
+
+  .contact-info .cname {
+    font-weight: 600;
+    font-size: 14px;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .contact-info .cnum {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .contact-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: 1px solid var(--border-hi);
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .icon-btn:hover { border-color: var(--acid); color: var(--acid); background: rgba(170,255,0,0.06); }
+  .icon-btn.del:hover { border-color: var(--danger); color: var(--danger); background: rgba(255,68,68,0.06); }
+
+  .icon-btn svg { width: 14px; height: 14px; }
+
+  .empty-state {
+    text-align: center;
+    padding: 2.5rem 0;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+  }
+
+  .empty-state .big { font-size: 28px; margin-bottom: 0.5rem; display: block; opacity: 0.4; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 100%;
+    max-width: 720px;
+    height: 1px;
+    background: var(--border);
+    margin: 1.75rem 0;
+  }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: var(--acid);
+    color: #0A0A0A;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 10px 24px;
+    border-radius: 999px;
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+    z-index: 999;
+    white-space: nowrap;
+  }
+
+  #toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    width: 100%;
+    max-width: 720px;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer a {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    transition: color 0.15s;
+  }
+
+  .footer a:hover { color: var(--acid); }
+
+  .footer-brand {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--border-hi);
+    letter-spacing: 0.1em;
+  }
+
+  @media (max-width: 520px) {
+    .action-grid { grid-template-columns: 1fr; }
+    .input-row { flex-direction: column; }
+    .country-select { height: 48px; }
+  }
+</style>
 </head>
 <body>
 
-<header>
-  <div class="brand-tag">▸ SNTL84 · AI WORKFLOW PROFESSIONAL</div>
+<div class="header">
+  <span class="brand-badge">▸ SNTL84 · AI WORKFLOW PROFESSIONAL</span>
   <h1>WhatsApp<br><span>Outreach Tool</span></h1>
-  <div class="tagline">// AUTOMATE WHAT'S COSTING YOU MONEY · SURAT, INDIA</div>
-</header>
-
-<div class="container">
-
-  <!-- MESSAGE PREVIEW -->
-  <div class="card">
-    <div class="card-label">Message Preview</div>
-    <div class="preview-box" id="previewBox">Your intro message preview</div>
-    <div class="preview-footer">Sent via WhatsApp · Milan · SNTL84</div>
-  </div>
-
-  <!-- MESSAGE EDITOR -->
-  <div class="card">
-    <div class="card-label">EDIT MESSAGE:</div>
-    <textarea id="msgInput" placeholder="Hi {{name}}, I'm Milan from SNTL84. I help founders automate what's costing them money..." oninput="updatePreview()"></textarea>
-    <div class="row" style="margin-top:0.5rem;justify-content:flex-end">
-      <button class="btn btn-muted" onclick="saveMsg()">SAVE MSG</button>
-    </div>
-  </div>
-
-  <!-- CONTACT INPUT -->
-  <div class="card">
-    <div class="card-label">Add contact</div>
-    <div class="row">
-      <select id="countryCode">
-        <option value="91">+91 IN</option>
-        <option value="1">+1 US</option>
-        <option value="44">+44 UK</option>
-        <option value="61">+61 AU</option>
-        <option value="971">+971 UAE</option>
-        <option value="65">+65 SG</option>
-        <option value="1-ca">+1 CA</option>
-        <option value="49">+49 DE</option>
-        <option value="33">+33 FR</option>
-        <option value="81">+81 JP</option>
-        <option value="86">+86 CN</option>
-        <option value="27">+27 ZA</option>
-        <option value="55">+55 BR</option>
-        <option value="234">+234 NG</option>
-        <option value="254">+254 KE</option>
-      </select>
-      <input type="tel" id="phoneInput" placeholder="97274 13309" />
-    </div>
-  </div>
-
-  <!-- ACTIONS -->
-  <div class="card">
-    <div class="actions">
-      <button class="btn btn-primary" onclick="generate()">GENERATE ▸</button>
-      <button class="btn btn-secondary" onclick="openWA()">OPEN WHATSAPP</button>
-      <button class="btn btn-secondary" onclick="saveVCF()">SAVE CONTACT (.VCF)</button>
-      <button class="btn btn-secondary" onclick="copyLink()">COPY WA LINK</button>
-      <button class="btn btn-secondary" onclick="saveToList()">SAVE TO LIST</button>
-    </div>
-  </div>
-
-  <!-- CONTACT LIST -->
-  <div class="card">
-    <div class="list-header">
-      <div class="card-label" style="margin:0">Saved contacts</div>
-      <button class="btn btn-warn" style="font-size:0.6rem;padding:0.3rem 0.7rem" onclick="clearAll()">CLEAR ALL</button>
-    </div>
-    <div id="contactList"></div>
-  </div>
-
+  <p class="tagline">// AUTOMATE WHAT'S COSTING YOU MONEY · SURAT, INDIA</p>
 </div>
 
-<footer>
-  <div class="footer-links">
+<!-- INTRO MESSAGE PREVIEW -->
+<div class="card">
+  <div class="card-label">Your intro message preview</div>
+  <div class="intro-box">
+    <div class="wa-bubble" id="intro-preview"></div>
+    <div class="wa-meta">Sent via WhatsApp · Milan · SNTL84</div>
+  </div>
+  <div style="margin-top: 1rem; display: flex; gap: 8px; align-items: center;">
+    <span style="font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted);">EDIT MESSAGE:</span>
+    <input type="text" id="custom-msg-toggle" style="display:none">
+  </div>
+  <textarea id="msg-editor" rows="5" style="width:100%; margin-top:0.75rem; background:var(--surface2); border:1px solid var(--border-hi); border-radius:8px; color:var(--text); font-family:'Space Mono',monospace; font-size:11px; padding:0.75rem; resize:vertical; outline:none; line-height:1.7; display:block;"></textarea>
+  <div style="display:flex; justify-content:flex-end; margin-top:0.5rem;">
+    <button class="btn-primary" style="height:36px; font-size:11px;" onclick="saveMessage()">SAVE MSG</button>
+  </div>
+</div>
+
+<!-- ENTER NUMBER -->
+<div class="card">
+  <div class="card-label">Add contact</div>
+
+  <input type="text" id="contact-name" class="name-input" placeholder="Contact name (e.g. Rahul Mehta)">
+
+  <div class="input-row">
+    <select id="country-code" class="country-select">
+      <option value="91">+91 IN</option>
+      <option value="1">+1 US</option>
+      <option value="44">+44 UK</option>
+      <option value="61">+61 AU</option>
+      <option value="971">+971 UAE</option>
+      <option value="65">+65 SG</option>
+      <option value="1">+1 CA</option>
+      <option value="49">+49 DE</option>
+      <option value="33">+33 FR</option>
+      <option value="81">+81 JP</option>
+      <option value="86">+86 CN</option>
+      <option value="27">+27 ZA</option>
+      <option value="55">+55 BR</option>
+      <option value="234">+234 NG</option>
+      <option value="254">+254 KE</option>
+    </select>
+    <input type="tel" id="phone-number" class="phone-input" placeholder="9876543210" maxlength="15">
+    <button class="btn-primary" onclick="generateContact()">GENERATE ▸</button>
+  </div>
+
+  <!-- RESULT PANEL -->
+  <div id="result-panel">
+    <div class="result-name" id="res-name"></div>
+    <div class="result-num" id="res-num"></div>
+    <div class="action-grid">
+      <a id="wa-link" class="action-btn wa" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        OPEN WHATSAPP
+      </a>
+      <button id="vcf-btn" class="action-btn vcf" onclick="downloadVCF()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        SAVE CONTACT (.VCF)
+      </button>
+      <button class="action-btn copy" onclick="copyLink()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        COPY WA LINK
+      </button>
+      <button class="action-btn copy" onclick="saveContact()" style="color:var(--acid); border-color:rgba(170,255,0,0.3);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        SAVE TO LIST
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- SAVED CONTACTS -->
+<div class="contacts-list">
+  <div class="list-header">
+    <span class="list-title">Saved contacts</span>
+    <button class="btn-clear" onclick="clearAll()">CLEAR ALL</button>
+  </div>
+  <div id="contacts-container"></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div style="display:flex; gap:1.25rem; flex-wrap:wrap;">
     <a href="https://desidevloper.com/" target="_blank" rel="noopener">desidevloper.com</a>
     <a href="https://wa.me/919727413309" target="_blank" rel="noopener">+91 97274 13309</a>
     <a href="https://www.linkedin.com/in/sntl2784" target="_blank" rel="noopener">linkedin /sntl2784</a>
     <a href="https://github.com/SNTL84" target="_blank" rel="noopener">github /SNTL84</a>
   </div>
-  <div class="copyright">SNTL84 © 2025 · MIT License · Built by Milan · AI Workflow Professional · Surat, India</div>
-</footer>
+  <span class="footer-brand">SNTL84 © 2025</span>
+</div>
+
+<div id="toast"></div>
 
 <script>
-  // State
-  let waLink = '';
-  let contacts = JSON.parse(localStorage.getItem('sntl84_contacts') || '[]');
-  const savedMsg = localStorage.getItem('sntl84_msg') || '';
+const DEFAULT_MSG = `Hi! I'm Milan — AI Workflow Developer & Full-Stack Builder based in Surat, India.
 
-  // Init
-  if (savedMsg) {
-    document.getElementById('msgInput').value = savedMsg;
-    updatePreview();
+I run SNTL84 — built for founders who move fast and waste nothing.
+
+🔧 What I do:
+• AI Systems & LLM Integration
+• Full-Stack Web Builds
+• Supply Chain Business Intelligence
+
+⚡ Tagline: Automate What's Costing You Money.
+
+🌐 desidevloper.com
+💼 linkedin.com/in/sntl2784
+
+Let's connect — happy to explore how I can help your business automate and scale! 🚀`;
+
+const STORAGE_KEY = 'sntl84_contacts';
+const MSG_KEY = 'sntl84_intro_msg';
+
+let currentContact = null;
+
+function getMsg() {
+  return localStorage.getItem(MSG_KEY) || DEFAULT_MSG;
+}
+
+function renderPreview() {
+  const el = document.getElementById('intro-preview');
+  el.textContent = getMsg();
+  document.getElementById('msg-editor').value = getMsg();
+}
+
+function saveMessage() {
+  const val = document.getElementById('msg-editor').value.trim();
+  if (!val) return;
+  localStorage.setItem(MSG_KEY, val);
+  renderPreview();
+  showToast('MESSAGE SAVED');
+}
+
+function getContacts() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+  catch { return []; }
+}
+
+function setContacts(arr) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+}
+
+function buildWaUrl(fullNumber) {
+  const encoded = encodeURIComponent(getMsg());
+  return `https://wa.me/${fullNumber}?text=${encoded}`;
+}
+
+function generateContact() {
+  const rawPhone = document.getElementById('phone-number').value.replace(/\D/g, '');
+  const cc = document.getElementById('country-code').value;
+  const name = document.getElementById('contact-name').value.trim() || 'Contact';
+
+  if (rawPhone.length < 7) {
+    showToast('ENTER A VALID NUMBER');
+    return;
   }
+
+  const fullNumber = cc + rawPhone;
+  currentContact = { name, fullNumber, cc, phone: rawPhone };
+
+  document.getElementById('res-name').textContent = name;
+  document.getElementById('res-num').textContent = '+' + fullNumber;
+  document.getElementById('wa-link').href = buildWaUrl(fullNumber);
+  document.getElementById('result-panel').style.display = 'block';
+
+  document.getElementById('result-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function downloadVCF() {
+  if (!currentContact) return;
+  const { name, fullNumber } = currentContact;
+  const first = name.split(' ')[0] || name;
+  const last = name.split(' ').slice(1).join(' ') || '';
+
+  const vcf = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    `FN:${name}`,
+    `N:${last};${first};;;`,
+    `TEL;TYPE=CELL:+${fullNumber}`,
+    `NOTE:Added via SNTL84 WhatsApp Outreach Tool — desidevloper.com`,
+    'END:VCARD'
+  ].join('\r\n');
+
+  const blob = new Blob([vcf], { type: 'text/vcard' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${name.replace(/\s+/g, '_')}_SNTL84.vcf`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('VCF DOWNLOADED');
+}
+
+function copyLink() {
+  if (!currentContact) return;
+  const url = buildWaUrl(currentContact.fullNumber);
+  navigator.clipboard.writeText(url).then(() => showToast('LINK COPIED'))
+    .catch(() => {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('LINK COPIED');
+    });
+}
+
+function saveContact() {
+  if (!currentContact) return;
+  const contacts = getContacts();
+  const exists = contacts.find(c => c.fullNumber === currentContact.fullNumber);
+  if (exists) { showToast('ALREADY SAVED'); return; }
+  contacts.unshift({ ...currentContact, savedAt: Date.now() });
+  setContacts(contacts);
   renderList();
+  showToast('CONTACT SAVED');
+}
 
-  function getCode() {
-    const raw = document.getElementById('countryCode').value;
-    return raw === '1-ca' ? '1' : raw;
+function deleteContact(fullNumber) {
+  const contacts = getContacts().filter(c => c.fullNumber !== fullNumber);
+  setContacts(contacts);
+  renderList();
+  showToast('REMOVED');
+}
+
+function clearAll() {
+  if (!confirm('Clear all saved contacts?')) return;
+  setContacts([]);
+  renderList();
+  showToast('CLEARED');
+}
+
+function initials(name) {
+  return name.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
+}
+
+function renderList() {
+  const container = document.getElementById('contacts-container');
+  const contacts = getContacts();
+
+  if (!contacts.length) {
+    container.innerHTML = `<div class="empty-state"><span class="big">◌</span>No contacts saved yet</div>`;
+    return;
   }
 
-  function getPhone() {
-    return document.getElementById('phoneInput').value.replace(/[^0-9]/g, '');
-  }
-
-  function getMsg() {
-    return document.getElementById('msgInput').value.trim();
-  }
-
-  function updatePreview() {
-    const msg = getMsg();
-    document.getElementById('previewBox').textContent = msg || 'Your intro message preview';
-  }
-
-  function saveMsg() {
-    localStorage.setItem('sntl84_msg', getMsg());
-    alert('✅ Message saved!');
-  }
-
-  function generate() {
-    const phone = getPhone();
-    if (!phone) { alert('⚠️ Enter a phone number first.'); return; }
-    const code = getCode();
-    const msg = encodeURIComponent(getMsg());
-    waLink = msg ? `https://wa.me/${code}${phone}?text=${msg}` : `https://wa.me/${code}${phone}`;
-    alert('✅ Link generated! Now choose an action below.');
-  }
-
-  function openWA() {
-    if (!waLink) { generate(); }
-    if (waLink) window.open(waLink, '_blank');
-  }
-
-  function copyLink() {
-    if (!waLink) { generate(); }
-    if (!waLink) return;
-    navigator.clipboard.writeText(waLink).then(() => alert('📋 WA link copied!'));
-  }
-
-  function saveVCF() {
-    const phone = getPhone();
-    if (!phone) { alert('⚠️ Enter a phone number first.'); return; }
-    const code = getCode();
-    const vcf = `BEGIN:VCARD\nVERSION:3.0\nFN:WA Contact +${code}${phone}\nTEL;TYPE=CELL:+${code}${phone}\nEND:VCARD`;
-    const blob = new Blob([vcf], { type: 'text/vcard' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `contact_${code}${phone}.vcf`;
-    a.click();
-  }
-
-  function saveToList() {
-    const phone = getPhone();
-    if (!phone) { alert('⚠️ Enter a phone number first.'); return; }
-    const code = getCode();
-    const entry = `+${code}${phone}`;
-    if (contacts.includes(entry)) { alert('ℹ️ Already in list.'); return; }
-    contacts.push(entry);
-    localStorage.setItem('sntl84_contacts', JSON.stringify(contacts));
-    renderList();
-    alert(`✅ ${entry} saved to list.`);
-  }
-
-  function clearAll() {
-    if (!confirm('Clear all saved contacts?')) return;
-    contacts = [];
-    localStorage.setItem('sntl84_contacts', '[]');
-    renderList();
-  }
-
-  function removeContact(idx) {
-    contacts.splice(idx, 1);
-    localStorage.setItem('sntl84_contacts', JSON.stringify(contacts));
-    renderList();
-  }
-
-  function renderList() {
-    const el = document.getElementById('contactList');
-    if (!contacts.length) {
-      el.innerHTML = '<div style="font-size:0.7rem;color:#444;padding:0.4rem">No contacts saved yet.</div>';
-      return;
-    }
-    el.innerHTML = contacts.map((c, i) => `
-      <div class="contact-item">
-        <span class="num">${c}</span>
-        <span class="del" onclick="removeContact(${i})" title="Remove">✕</span>
+  container.innerHTML = contacts.map(c => `
+    <div class="contact-row">
+      <div class="contact-avatar">${initials(c.name)}</div>
+      <div class="contact-info">
+        <div class="cname">${escHtml(c.name)}</div>
+        <div class="cnum">+${c.fullNumber}</div>
       </div>
-    `).join('');
-  }
-</script>
+      <div class="contact-actions">
+        <a class="icon-btn" href="${buildWaUrl(c.fullNumber)}" target="_blank" rel="noopener" title="Open WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <button class="icon-btn" onclick="downloadVCFFor('${c.name}','${c.fullNumber}')" title="Download VCF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </button>
+        <button class="icon-btn del" onclick="deleteContact('${c.fullNumber}')" title="Remove">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
 
+function downloadVCFFor(name, fullNumber) {
+  const first = name.split(' ')[0] || name;
+  const last = name.split(' ').slice(1).join(' ') || '';
+  const vcf = [
+    'BEGIN:VCARD', 'VERSION:3.0',
+    `FN:${name}`, `N:${last};${first};;;`,
+    `TEL;TYPE=CELL:+${fullNumber}`,
+    `NOTE:Added via SNTL84 WhatsApp Outreach Tool — desidevloper.com`,
+    'END:VCARD'
+  ].join('\r\n');
+  const blob = new Blob([vcf], { type: 'text/vcard' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${name.replace(/\s+/g, '_')}_SNTL84.vcf`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('VCF DOWNLOADED');
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+document.getElementById('phone-number').addEventListener('keydown', e => {
+  if (e.key === 'Enter') generateContact();
+});
+
+renderPreview();
+renderList();
+</script>
 </body>
 </html>
