@@ -1,0 +1,397 @@
+<!-- WhatsApp Outreach Tool · Built by Milan · SNTL84 · desidevloper.com -->
+<!-- Credits: Milan · SNTL 84 | AI Workflow Professional | Surat, India -->
+<!-- Website: https://desidevloper.com | WA: https://wa.me/919727413309 -->
+<!-- LinkedIn: https://www.linkedin.com/in/sntl2784 | GitHub: https://github.com/SNTL84 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="WhatsApp Outreach Tool by SNTL84 - Zero install, browser-only tool for fast outreach. Generate WA links, save VCF contacts, build contact lists. Built for founders who move fast." />
+  <meta name="author" content="Milan · SNTL84 · desidevloper.com" />
+  <meta name="keywords" content="whatsapp outreach, wa.me link generator, vcf contact export, sales tool, recruitment tool, SNTL84" />
+  <meta property="og:title" content="WhatsApp Outreach Tool · SNTL84" />
+  <meta property="og:description" content="Automate What's Costing You Money. Zero install outreach tool by Milan · SNTL84." />
+  <meta property="og:url" content="https://sntl84.github.io/whatsapp-outreach-tool/sntl84-whatsapp-tool.html" />
+  <title>WhatsApp Outreach Tool · SNTL84</title>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111;
+      --border: #1e1e1e;
+      --accent: #25D366;
+      --accent2: #128C7E;
+      --text: #e8e8e8;
+      --muted: #555;
+      --warn: #FF6B35;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Courier New', monospace;
+      min-height: 100vh;
+      padding: 1rem;
+    }
+    header {
+      text-align: center;
+      padding: 1.5rem 0 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+    .brand-tag {
+      font-size: 0.65rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      font-size: clamp(1.4rem, 5vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    h1 span { color: var(--accent); }
+    .tagline {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+      letter-spacing: 0.12em;
+    }
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem;
+    }
+    .card-label {
+      font-size: 0.6rem;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    .preview-box {
+      background: #0f1f14;
+      border: 1px solid #1a3a22;
+      border-radius: 6px;
+      padding: 0.8rem 1rem;
+      font-size: 0.82rem;
+      color: #a8d8b0;
+      min-height: 56px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .preview-footer {
+      font-size: 0.58rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+      text-align: right;
+    }
+    textarea {
+      width: 100%;
+      background: #0d0d0d;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      padding: 0.6rem;
+      resize: vertical;
+      min-height: 80px;
+      outline: none;
+    }
+    textarea:focus { border-color: var(--accent); }
+    .row {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    select, input[type="text"], input[type="tel"] {
+      background: #0d0d0d;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      padding: 0.55rem 0.7rem;
+      outline: none;
+    }
+    select:focus, input:focus { border-color: var(--accent); }
+    select { min-width: 90px; }
+    input[type="tel"] { flex: 1; }
+    .btn {
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: 'Courier New', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.55rem 1rem;
+      text-transform: uppercase;
+      transition: opacity 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { opacity: 0.82; }
+    .btn-primary { background: var(--accent); color: #000; }
+    .btn-secondary { background: #1a1a1a; color: var(--text); border: 1px solid var(--border); }
+    .btn-warn { background: var(--warn); color: #fff; }
+    .btn-muted { background: #1a1a1a; color: var(--muted); border: 1px solid #1e1e1e; font-size: 0.65rem; }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+    .actions .btn-primary { grid-column: 1 / -1; padding: 0.75rem; font-size: 0.8rem; }
+    #contactList {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0d0d0d;
+      border: 1px solid #1a1a1a;
+      border-radius: 4px;
+      padding: 0.4rem 0.7rem;
+      font-size: 0.75rem;
+    }
+    .contact-item .num { color: var(--accent); }
+    .contact-item .del { color: var(--muted); cursor: pointer; font-size: 0.9rem; }
+    .contact-item .del:hover { color: var(--warn); }
+    .list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem 0 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 1rem;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem 1.2rem;
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .footer-links a { color: var(--accent); text-decoration: none; }
+    .footer-links a:hover { text-decoration: underline; }
+    .copyright { font-size: 0.58rem; color: #333; }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #0d0d0d; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand-tag">▸ SNTL84 · AI WORKFLOW PROFESSIONAL</div>
+  <h1>WhatsApp<br><span>Outreach Tool</span></h1>
+  <div class="tagline">// AUTOMATE WHAT'S COSTING YOU MONEY · SURAT, INDIA</div>
+</header>
+
+<div class="container">
+
+  <!-- MESSAGE PREVIEW -->
+  <div class="card">
+    <div class="card-label">Message Preview</div>
+    <div class="preview-box" id="previewBox">Your intro message preview</div>
+    <div class="preview-footer">Sent via WhatsApp · Milan · SNTL84</div>
+  </div>
+
+  <!-- MESSAGE EDITOR -->
+  <div class="card">
+    <div class="card-label">EDIT MESSAGE:</div>
+    <textarea id="msgInput" placeholder="Hi {{name}}, I'm Milan from SNTL84. I help founders automate what's costing them money..." oninput="updatePreview()"></textarea>
+    <div class="row" style="margin-top:0.5rem;justify-content:flex-end">
+      <button class="btn btn-muted" onclick="saveMsg()">SAVE MSG</button>
+    </div>
+  </div>
+
+  <!-- CONTACT INPUT -->
+  <div class="card">
+    <div class="card-label">Add contact</div>
+    <div class="row">
+      <select id="countryCode">
+        <option value="91">+91 IN</option>
+        <option value="1">+1 US</option>
+        <option value="44">+44 UK</option>
+        <option value="61">+61 AU</option>
+        <option value="971">+971 UAE</option>
+        <option value="65">+65 SG</option>
+        <option value="1-ca">+1 CA</option>
+        <option value="49">+49 DE</option>
+        <option value="33">+33 FR</option>
+        <option value="81">+81 JP</option>
+        <option value="86">+86 CN</option>
+        <option value="27">+27 ZA</option>
+        <option value="55">+55 BR</option>
+        <option value="234">+234 NG</option>
+        <option value="254">+254 KE</option>
+      </select>
+      <input type="tel" id="phoneInput" placeholder="97274 13309" />
+    </div>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="card">
+    <div class="actions">
+      <button class="btn btn-primary" onclick="generate()">GENERATE ▸</button>
+      <button class="btn btn-secondary" onclick="openWA()">OPEN WHATSAPP</button>
+      <button class="btn btn-secondary" onclick="saveVCF()">SAVE CONTACT (.VCF)</button>
+      <button class="btn btn-secondary" onclick="copyLink()">COPY WA LINK</button>
+      <button class="btn btn-secondary" onclick="saveToList()">SAVE TO LIST</button>
+    </div>
+  </div>
+
+  <!-- CONTACT LIST -->
+  <div class="card">
+    <div class="list-header">
+      <div class="card-label" style="margin:0">Saved contacts</div>
+      <button class="btn btn-warn" style="font-size:0.6rem;padding:0.3rem 0.7rem" onclick="clearAll()">CLEAR ALL</button>
+    </div>
+    <div id="contactList"></div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="https://desidevloper.com/" target="_blank" rel="noopener">desidevloper.com</a>
+    <a href="https://wa.me/919727413309" target="_blank" rel="noopener">+91 97274 13309</a>
+    <a href="https://www.linkedin.com/in/sntl2784" target="_blank" rel="noopener">linkedin /sntl2784</a>
+    <a href="https://github.com/SNTL84" target="_blank" rel="noopener">github /SNTL84</a>
+  </div>
+  <div class="copyright">SNTL84 © 2025 · MIT License · Built by Milan · AI Workflow Professional · Surat, India</div>
+</footer>
+
+<script>
+  // State
+  let waLink = '';
+  let contacts = JSON.parse(localStorage.getItem('sntl84_contacts') || '[]');
+  const savedMsg = localStorage.getItem('sntl84_msg') || '';
+
+  // Init
+  if (savedMsg) {
+    document.getElementById('msgInput').value = savedMsg;
+    updatePreview();
+  }
+  renderList();
+
+  function getCode() {
+    const raw = document.getElementById('countryCode').value;
+    return raw === '1-ca' ? '1' : raw;
+  }
+
+  function getPhone() {
+    return document.getElementById('phoneInput').value.replace(/[^0-9]/g, '');
+  }
+
+  function getMsg() {
+    return document.getElementById('msgInput').value.trim();
+  }
+
+  function updatePreview() {
+    const msg = getMsg();
+    document.getElementById('previewBox').textContent = msg || 'Your intro message preview';
+  }
+
+  function saveMsg() {
+    localStorage.setItem('sntl84_msg', getMsg());
+    alert('✅ Message saved!');
+  }
+
+  function generate() {
+    const phone = getPhone();
+    if (!phone) { alert('⚠️ Enter a phone number first.'); return; }
+    const code = getCode();
+    const msg = encodeURIComponent(getMsg());
+    waLink = msg ? `https://wa.me/${code}${phone}?text=${msg}` : `https://wa.me/${code}${phone}`;
+    alert('✅ Link generated! Now choose an action below.');
+  }
+
+  function openWA() {
+    if (!waLink) { generate(); }
+    if (waLink) window.open(waLink, '_blank');
+  }
+
+  function copyLink() {
+    if (!waLink) { generate(); }
+    if (!waLink) return;
+    navigator.clipboard.writeText(waLink).then(() => alert('📋 WA link copied!'));
+  }
+
+  function saveVCF() {
+    const phone = getPhone();
+    if (!phone) { alert('⚠️ Enter a phone number first.'); return; }
+    const code = getCode();
+    const vcf = `BEGIN:VCARD\nVERSION:3.0\nFN:WA Contact +${code}${phone}\nTEL;TYPE=CELL:+${code}${phone}\nEND:VCARD`;
+    const blob = new Blob([vcf], { type: 'text/vcard' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `contact_${code}${phone}.vcf`;
+    a.click();
+  }
+
+  function saveToList() {
+    const phone = getPhone();
+    if (!phone) { alert('⚠️ Enter a phone number first.'); return; }
+    const code = getCode();
+    const entry = `+${code}${phone}`;
+    if (contacts.includes(entry)) { alert('ℹ️ Already in list.'); return; }
+    contacts.push(entry);
+    localStorage.setItem('sntl84_contacts', JSON.stringify(contacts));
+    renderList();
+    alert(`✅ ${entry} saved to list.`);
+  }
+
+  function clearAll() {
+    if (!confirm('Clear all saved contacts?')) return;
+    contacts = [];
+    localStorage.setItem('sntl84_contacts', '[]');
+    renderList();
+  }
+
+  function removeContact(idx) {
+    contacts.splice(idx, 1);
+    localStorage.setItem('sntl84_contacts', JSON.stringify(contacts));
+    renderList();
+  }
+
+  function renderList() {
+    const el = document.getElementById('contactList');
+    if (!contacts.length) {
+      el.innerHTML = '<div style="font-size:0.7rem;color:#444;padding:0.4rem">No contacts saved yet.</div>';
+      return;
+    }
+    el.innerHTML = contacts.map((c, i) => `
+      <div class="contact-item">
+        <span class="num">${c}</span>
+        <span class="del" onclick="removeContact(${i})" title="Remove">✕</span>
+      </div>
+    `).join('');
+  }
+</script>
+
+</body>
+</html>
