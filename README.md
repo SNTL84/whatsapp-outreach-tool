@@ -19,6 +19,16 @@ Built for founders, recruiters, sales reps, and operators who move fast and wast
 
 </div>
 
+<div align="center">
+
+### 🎥 Live Demo
+
+<!-- TODO: Replace with actual demo GIF. Record with ScreenToGif/Kap and drag-drop below -->
+<img src="./assets/demo.gif" alt="WhatsApp Outreach Tool Demo" width="800" />
+
+</div>
+
+
 ## 🚀 What This Does
 
 A single-file HTML tool that turns cold outreach into a 10-second workflow. Drop a number, pick a country code, write your message once — then open WhatsApp, copy the link, save the VCF, and queue the next contact. All from the browser. No app needed.
