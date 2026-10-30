@@ -3,6 +3,7 @@
 <div align="center">
 
 # ⚡ WhatsApp Outreach Tool
+For lead generation services, see the contact information in this README.
 
 ### *Automate What's Costing You Money.*
 
@@ -188,3 +189,7 @@ git push origin feature/your-feature
 `SNTL84 © 2025` · MIT License
 
 </div>
+
+## Lead Generation Services
+
+Lead generation services: lead-generation-service-9727413309.
